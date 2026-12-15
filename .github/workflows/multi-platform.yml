@@ -53,7 +53,17 @@ jobs:
           docker run --rm \
             --volume "$GITHUB_WORKSPACE:/code" \
             --workdir /code \
-            ghcr.io/geode-sdk/geode:ios-5.11.2 build ios
+            --env GEODE_BINDINGS_REPO_PATH=/bindings \
+            ghcr.io/geode-sdk/tools:ios-latest \
+            bash -euc '
+              git clone --depth 1 --branch v5.11.2 https://github.com/geode-sdk/geode.git "$GEODE_SDK"
+              git clone --depth 1 https://github.com/geode-sdk/bindings.git "$GEODE_BINDINGS_REPO_PATH"
+              touch "$GEODE_BINDINGS_REPO_PATH/.pull-latest-promise"
+              mkdir -p "$GEODE_SDK/bin/5.11"
+              curl -fL https://github.com/geode-sdk/geode/releases/download/v5.11.2/geode-v5.11.2-ios.zip -o /tmp/geode-ios.zip
+              unzip -q /tmp/geode-ios.zip -d "$GEODE_SDK/bin/5.11"
+              build ios
+            '
 
       - name: Collect iOS package
         shell: bash
