@@ -21,4 +21,14 @@ endif()
 
 add_subdirectory($ENV{GEODE_SDK} ${CMAKE_CURRENT_BINARY_DIR}/geode)
 
+# Geode's generated bindings use FMOD declarations supplied by Bindings.hpp.
+# On Apple cross-compilation, the interface PCH is not consistently applied
+# to the generated unity translation unit, so force-include it explicitly.
+if (APPLE)
+    target_compile_options(GeodeBindings PUBLIC
+        "$<$<COMPILE_LANGUAGE:CXX>:-include>"
+        "$<$<COMPILE_LANGUAGE:CXX>:Geode/Bindings.hpp>"
+    )
+endif()
+
 setup_geode_mod(${PROJECT_NAME})
