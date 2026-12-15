@@ -29,7 +29,7 @@ jobs:
               git clone --depth 1 https://github.com/geode-sdk/bindings.git "$GEODE_BINDINGS_REPO_PATH"
               touch "$GEODE_BINDINGS_REPO_PATH/.pull-latest-promise"
 
-              mkdir -p "$GEODE_SDK/bin/5.11"
+              mkdir -p "$GEODE_SDK/bin/5.11.2"
               curl -fL https://github.com/geode-sdk/geode/releases/download/v5.11.2/geode-v5.11.2-ios.zip -o /tmp/geode-ios.zip
               mkdir -p /tmp/geode-ios
               unzip -q /tmp/geode-ios.zip -d /tmp/geode-ios
@@ -40,8 +40,8 @@ jobs:
                 echo "::error::Geode.ios.dylib was not present in the v5.11.2 iOS loader archive"
                 exit 1
               fi
-              cp "$loader" "$GEODE_SDK/bin/5.11/Geode.ios.dylib"
-              test -s "$GEODE_SDK/bin/5.11/Geode.ios.dylib"
+              cp "$loader" "$GEODE_SDK/bin/5.11.2/Geode.ios.dylib"
+              test -s "$GEODE_SDK/bin/5.11.2/Geode.ios.dylib"
               build ios
             '
 
